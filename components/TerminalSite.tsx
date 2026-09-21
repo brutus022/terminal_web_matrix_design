@@ -451,8 +451,8 @@ export default function TerminalSite() {
   // When booting, show BOOT screen with typewriter
   if (booting) {
     return (
-      <div className="min-h-screen bg-black text-neutral-200 font-mono flex items-center justify-center">
-        <div className="w-full max-w-4xl border border-neutral-800 rounded-2xl bg-neutral-950 shadow-xl p-6 md:p-8">
+      <div className="min-h-[100svh] bg-black text-neutral-200 font-mono flex items-center justify-center px-3 py-4 sm:px-4">
+        <div className="w-full max-w-4xl border border-neutral-800 rounded-2xl bg-neutral-950 shadow-xl p-4 sm:p-6 md:p-8">
           <div className="mb-4">
             <pre className={`text-sm md:text-base leading-5 whitespace-pre-wrap ${THEMES[accent]}`}>
 {`print(f"Brand {360}")`}
@@ -461,7 +461,7 @@ export default function TerminalSite() {
 
           <div className="text-xs text-[rgb(255,81,38)] mb-2">BOOT SEQUENCE — brutus022</div>
 
-          <div className="bg-black/30 rounded p-3 border border-neutral-800 text-sm leading-6 h-56 overflow-y-auto">
+          <div className="bg-black/30 rounded p-3 border border-neutral-800 text-xs sm:text-sm leading-6 h-56 overflow-y-auto">
             {bootPrinted.map((l, i) => (
               <div key={i} className="whitespace-pre-wrap">{l}</div>
             ))}
@@ -473,7 +473,7 @@ export default function TerminalSite() {
             )}
           </div>
 
-          <div className="mt-5 flex items-center gap-3 text-xs text-neutral-400">
+          <div className="mt-5 flex flex-wrap items-center gap-3 text-xs text-neutral-400">
             <button
               className="px-3 py-1 rounded bg-neutral-800 border border-neutral-700 hover:bg-neutral-700 transition"
               onClick={() => setBooting(false)}
@@ -498,7 +498,7 @@ export default function TerminalSite() {
   return (
     <div className={`min-h-screen ${mainBg} ${mainText} font-mono`}>
       {/* Full-width container */}
-      <div className="w-full h-full px-4 pt-6 pb-6">
+      <div className="w-full min-h-[100svh] px-3 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-4 sm:pt-6">
         {/* ASCII Logo above terminal */}
         <div className="mb-4">
           <pre className={`${accentClass} text-sm md:text-base leading-5 whitespace-pre-wrap`}>
@@ -507,15 +507,15 @@ export default function TerminalSite() {
         </div>
 
         {/* Header */}
-        <header className="mb-4 flex items-center justify-between">
+        <header className="mb-3 flex flex-col items-stretch gap-2 sm:mb-4 sm:flex-row sm:items-center sm:justify-between">
           <div className={`text-sm ${accentClass}`}>brutus022</div>
-          <nav className="text-xs space-x-4">
-            <button className={`${isDark ? "hover:underline" : "hover:text-neutral-900 underline"} ${accentClass}`} onClick={() => run("help")}>help</button>
-            <button className={`${isDark ? "hover:underline" : "hover:text-neutral-900 underline"} ${accentClass}`} onClick={() => (location.hash = "/about")}>about</button>
-            <button className={`${isDark ? "hover:underline" : "hover:text-neutral-900 underline"} ${accentClass}`} onClick={() => (location.hash = "/projects")}>projects</button>
-            <button className={`${isDark ? "hover:underline" : "hover:text-neutral-900 underline"} ${accentClass}`} onClick={() => (location.hash = "/skills")}>skills</button>
-            <button className={`${isDark ? "hover:underline" : "hover:text-neutral-900 underline"} ${accentClass}`} onClick={() => (location.hash = "/contact")}>contact</button>
-            <button className={`${isDark ? "text-neutral-300" : "text-neutral-700 border border-neutral-300 rounded px-2 py-0.5 bg-white/80 hover:bg-white"}`} onClick={() => setMode(isDark ? "light" : "dark")}>
+          <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+            <button className={`min-h-11 py-2 sm:min-h-0 sm:py-0 ${isDark ? "hover:underline" : "hover:text-neutral-900 underline"} ${accentClass}`} onClick={() => run("help")}>help</button>
+            <button className={`min-h-11 py-2 sm:min-h-0 sm:py-0 ${isDark ? "hover:underline" : "hover:text-neutral-900 underline"} ${accentClass}`} onClick={() => (location.hash = "/about")}>about</button>
+            <button className={`min-h-11 py-2 sm:min-h-0 sm:py-0 ${isDark ? "hover:underline" : "hover:text-neutral-900 underline"} ${accentClass}`} onClick={() => (location.hash = "/projects")}>projects</button>
+            <button className={`min-h-11 py-2 sm:min-h-0 sm:py-0 ${isDark ? "hover:underline" : "hover:text-neutral-900 underline"} ${accentClass}`} onClick={() => (location.hash = "/skills")}>skills</button>
+            <button className={`min-h-11 py-2 sm:min-h-0 sm:py-0 ${isDark ? "hover:underline" : "hover:text-neutral-900 underline"} ${accentClass}`} onClick={() => (location.hash = "/contact")}>contact</button>
+            <button className={`min-h-11 px-2 py-2 sm:min-h-0 sm:py-0 ${isDark ? "text-neutral-300" : "text-neutral-700 border border-neutral-300 rounded px-2 sm:py-0.5 bg-white/80 hover:bg-white"}`} onClick={() => setMode(isDark ? "light" : "dark")} aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}>
               {isDark ? "light" : "dark"}
             </button>
           </nav>
@@ -524,10 +524,10 @@ export default function TerminalSite() {
         {/* Terminal card now full width */}
         <div
           ref={containerRef}
-          className={`w-full rounded-none border ${borderCol} ${cardBg} ${shadow} p-4 h-[80vh] overflow-y-auto select-text`}
+          className={`w-full rounded-none border ${borderCol} ${cardBg} ${shadow} p-3 sm:p-4 h-[calc(100svh-12rem)] min-h-64 max-h-[80rem] overflow-y-auto overscroll-contain select-text`}
           onClick={() => inputRef.current?.focus()}
         >
-          <div className="space-y-1 text-sm">
+          <div className="space-y-1 text-xs leading-6 sm:text-sm">
             {lines.map((l, i) => (
               <div key={i} className="break-words">
                 {renderAnyLine(l, accentClass)}
@@ -541,7 +541,7 @@ export default function TerminalSite() {
             )}
           </div>
 
-          <div className="mt-2 flex items-center text-sm">
+          <div className={`sticky bottom-[-0.75rem] mt-2 flex min-h-11 items-center text-sm pb-[env(safe-area-inset-bottom)] ${cardBg}`}>
             <span className={`${accentClass}`}>$</span>
             <input
               ref={inputRef}
@@ -550,6 +550,8 @@ export default function TerminalSite() {
               onKeyDown={onKeyDown}
               className="ml-2 bg-transparent outline-none flex-1 caret-current"
               placeholder="type a command and press Enter..."
+              aria-label="Terminal command"
+              enterKeyHint="send"
               autoCapitalize="none"
               autoCorrect="off"
               spellCheck={false}
@@ -558,7 +560,7 @@ export default function TerminalSite() {
           </div>
         </div>
 
-        <footer className={`mt-4 text-xs ${isDark ? "text-neutral-500" : "text-neutral-600"}`}>
+        <footer className={`mt-3 break-words text-[11px] leading-5 sm:mt-4 sm:text-xs ${isDark ? "text-neutral-500" : "text-neutral-600"}`}>
           Try: <code className="mx-1">help</code>
           · Pages: <code className="mx-1">nav</code> · Go to: <code className="mx-1">page about</code>
           · Deep link: <code className="mx-1">#/about</code> · Run from URL: <code className="mx-1">?cmd=help</code>

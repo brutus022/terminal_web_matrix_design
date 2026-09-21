@@ -1,6 +1,6 @@
 # Next.js starter for brutus022 Terminal
 
-This is a minimal **Next.js 14 + Tailwind** project with the Terminal-site component included.
+This is a minimal **Next.js 16 + React 19 + Tailwind CSS 3** project with the Terminal-site component included.
 
 ## Quick start
 ```bash
